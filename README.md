@@ -23,3 +23,6 @@ note = Note(date(2026, 1, 1), 'activity', 'Bugun sayr qildim.')
 assert import_notes(export_notes([note])) == [note]
 ```
 Categories: activity, sleep, nutrition, general. Maximum 100 records per exchange and 4,000 characters per input note. JSON is plaintext; use synthetic data only. See docs/THREAT_MODEL.md. No clinical validation or adoption claims.
+
+## Installation (v1.0 release candidate)
+From a checked-out repository: `python -m pip install .`. Public API: `from al_hakim_community import Note, normalize_note, import_notes, export_notes`. Not published on PyPI. No runtime dependencies. Package build uses setuptools.
