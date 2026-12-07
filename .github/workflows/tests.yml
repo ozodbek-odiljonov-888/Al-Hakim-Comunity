@@ -12,6 +12,12 @@ jobs:
           fetch-depth: 0
       - run: python3 -m unittest discover -s tests -v
 
+      - name: Build and test installed package
+        run: |
+          python3 -m venv /tmp/community-venv
+          /tmp/community-venv/bin/python -m pip install .
+          cd /tmp
+          /tmp/community-venv/bin/python -c "from al_hakim_community import normalize_note; assert normalize_note(' a  b ') == 'a b'"
       - name: Secret scan (Gitleaks)
         uses: gitleaks/gitleaks-action@v2
         env:
