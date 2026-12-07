@@ -1,0 +1,2 @@
+# Threat model
+Educational synthetic inputs only. No network, disk writes, diagnosis, anonymization or authentication. Untrusted text and JSON are bounded; duplicate fields and unsupported categories are rejected. Exported JSON is plaintext: never use real patient data. Consumers must implement access control and encryption. CI actions and Python runtime remain supply-chain dependencies. Full secret scanning and review are required before public release.
