@@ -14,3 +14,12 @@ Run tests: `python -m unittest discover -s tests -v`.
 Matnni tekshirish va ortiqcha bo‘shliqlarni tozalash uchun o‘quv kutubxonasi. Klinik foydalanish uchun tasdiqlanmagan.
 
 See SECURITY.md, PRIVACY.md and CONTRIBUTING.md. Early prototype; adoption metrics are not yet established.
+
+## Structured journal utilities
+```python
+from datetime import date
+from src.journal import Note, export_notes, import_notes
+note = Note(date(2026, 1, 1), 'activity', 'Bugun sayr qildim.')
+assert import_notes(export_notes([note])) == [note]
+```
+Categories: activity, sleep, nutrition, general. Maximum 100 records per exchange and 4,000 characters per input note. JSON is plaintext; use synthetic data only. See docs/THREAT_MODEL.md. No clinical validation or adoption claims.
